@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Порівняння гравців | UA Hoops</title>
+
+    <!-- Підключаємо основні стилі сайту -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Підключаємо бібліотеку Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Підключаємо відображення числових значень на діаграмі -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+    <!-- Підключаємо бібліотеку jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Підключаємо стилі Select2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css">
+
+    <!-- Підключаємо бібліотеку пошуку у списках -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+
+    <!-- Налаштовуємо зовнішній вигляд полів пошуку -->
+    <style>
+
+        /* Контейнер списку гравців */
+        .compare-form .select2-container {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Поле вибору гравця */
+        .compare-form .select2-selection--single {
+            height: 48px;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            background-color: white;
+        }
+
+        /* Текст вибраного гравця */
+        .compare-form .select2-selection__rendered {
+            line-height: 46px !important;
+            padding-left: 14px !important;
+            font-size: 16px;
+            color: #333333 !important;
+        }
+
+        /* Стрілка випадаючого списку */
+        .compare-form .select2-selection__arrow {
+            height: 46px !important;
+        }
+
+        /* Поле введення імені або прізвища */
+        .select2-search__field {
+            padding: 8px !important;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        /* Колір виділеного гравця */
+        .select2-container--default
+        .select2-results__option--highlighted[aria-selected] {
+            background-color: #21194f;
+            color: white;
+        }
+
+        /* Висота випадаючого списку */
+        .select2-results__options {
+            max-height: 250px !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Верхнє навігаційне меню -->
+    <div class="catalog-header">
+
+        <!-- Логотип сайту -->
+        <a href="/" class="catalog-logo">🏀 UA Hoops</a>
+
+        <!-- Посилання на сторінки сайту -->
+        <div class="catalog-nav">
+
+            <a href="/">Головна</a>
+            <a href="/news">Новини</a>
+            <a href="/players">Гравці</a>
+            <a href="/compare">Порівняння</a>
+            <a href="/hall-of-fame">Зал слави</a>
+
+        </div>
+
+    </div>
+
+    <!-- Основний контейнер сторінки -->
+    <main class="catalog-container">
+
+        <!-- Заголовок сторінки -->
+        <h1>Порівняння гравців</h1>
+
+        <!-- Форма вибору гравців та сезону -->
+        <form method="GET" action="/compare" class="compare-form">
+
+            <!-- Вибір першого баскетболіста -->
+            <select name="player_a" id="player_a" required>
+
+                <option value="">Гравець А</option>
+
+                <!-- Перебираємо всіх гравців -->
+                {% for player in players %}
+
+                    <option value="{{ player.id }}"
+                        {% if player.id == player_a %}selected{% endif %}>
+
+                        {{ player.full_name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Позначення порівняння -->
+            <span class="compare-vs">VS</span>
+
+            <!-- Вибір другого баскетболіста -->
+            <select name="player_b" id="player_b" required>
+
+                <option value="">Гравець Б</option>
+
+                <!-- Перебираємо всіх гравців -->
+                {% for player in players %}
+
+                    <option value="{{ player.id }}"
+                        {% if player.id == player_b %}selected{% endif %}>
+
+                        {{ player.full_name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Вибір спільного сезону -->
+            <select name="season" required>
+
+                <option value="">Оберіть сезон</option>
+
+                <!-- Перебираємо доступні сезони -->
+                {% for item in seasons %}
+
+                    <option value="{{ item.season }}"
+                        {% if item.season == season %}selected{% endif %}>
+
+                        {{ item.season }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Кнопка вибору гравців та сезону -->
+            <button type="submit" class="compare-button">
+                Обрати
+            </button>
+
+        </form>
+
+        <!-- Відображаємо повідомлення про помилку -->
+        {% if message %}
+
+            <div class="compare-warning">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+        <!-- Перевіряємо наявність чемпіонатів обох гравців -->
+        {% if leagues_a and leagues_b %}
+
+            <!-- Форма вибору чемпіонатів -->
+            <form method="GET" action="/compare">
+
+                <!-- Зберігаємо вибраних гравців та сезон -->
+                <input type="hidden" name="player_a" value="{{ player_a }}">
+                <input type="hidden" name="player_b" value="{{ player_b }}">
+                <input type="hidden" name="season" value="{{ season }}">
+
+                <!-- Контейнер вибору чемпіонатів -->
+                <div class="compare-leagues">
+
+                    <!-- Чемпіонат першого гравця -->
+                    <div class="league-field">
+
+                        <label for="league_a">
+                            Чемпіонат гравця А
+                        </label>
+
+                        <select name="league_a" id="league_a" required>
+
+                            <option value="">Оберіть чемпіонат</option>
+
+                            <!-- Перебираємо чемпіонати першого гравця -->
+                            {% for item in leagues_a %}
+
+                                <option value="{{ item.league }}"
+                                    {% if item.league == league_a %}selected{% endif %}>
+
+                                    {{ item.league }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Чемпіонат другого гравця -->
+                    <div class="league-field">
+
+                        <label for="league_b">
+                            Чемпіонат гравця Б
+                        </label>
+
+                        <select name="league_b" id="league_b" required>
+
+                            <option value="">Оберіть чемпіонат</option>
+
+                            <!-- Перебираємо чемпіонати другого гравця -->
+                            {% for item in leagues_b %}
+
+                                <option value="{{ item.league }}"
+                                    {% if item.league == league_b %}selected{% endif %}>
+
+                                    {{ item.league }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Кнопка порівняння гравців -->
+                    <button type="submit" class="compare-button">
+                        Порівняти
+                    </button>
+
+                </div>
+
+            </form>
+
+        {% elif not message %}
+
+            <!-- Початкове повідомлення -->
+            <div class="compare-empty">
+
+                <p>
+                    Оберіть двох баскетболістів та сезон для порівняння.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <!-- Попередження про різні або невідомі чемпіонати -->
+        {% if warning %}
+
+            <div class="compare-warning">
+                ⚠ {{ warning }}
+            </div>
+
+        {% endif %}
+
+        <!-- Перевіряємо наявність результатів порівняння -->
+        {% if result_a and result_b %}
+
+            <!-- Контейнер результатів порівняння -->
+            <div class="compare-results">
+
+                <!-- Лівий блок: таблиця порівняння -->
+                <div class="compare-panel">
+
+                    <h2>Порівняння показників</h2>
+
+                    <!-- Таблиця статистичних показників -->
+                    <table class="comparison-table">
+
+                        <!-- Заголовки стовпців таблиці -->
+                        <tr>
+
+                            <th>{{ result_a.name }}</th>
+                            <th>Показник</th>
+                            <th>{{ result_b.name }}</th>
+
+                        </tr>
+
+                        <!-- Порівняння зросту -->
+                        <tr>
+
+                            <td>{{ result_a.height or "—" }}</td>
+                            <td>Зріст, см</td>
+                            <td>{{ result_b.height or "—" }}</td>
+
+                        </tr>
+
+                        <!-- Порівняння ваги -->
+                        <tr>
+
+                            <td>{{ result_a.weight or "—" }}</td>
+                            <td>Вага, кг</td>
+                            <td>{{ result_b.weight or "—" }}</td>
+
+                        </tr>
+
+                        <!-- Кількість зіграних матчів -->
+                        <tr>
+
+                            <td>{{ result_a.games }}</td>
+                            <td>Ігри</td>
+                            <td>{{ result_b.games }}</td>
+
+                        </tr>
+
+                        <!-- Створюємо список статистичних показників -->
+                        {% set fields = [
+                            ("points", "Очки за гру"),
+                            ("rebounds", "Підбирання"),
+                            ("assists", "Передачі"),
+                            ("efficiency", "Ефективність")
+                        ] %}
+
+                        <!-- Перебираємо статистичні показники -->
+                        {% for field, label in fields %}
+
+                            <tr>
+
+                                <!-- Показник першого гравця -->
+                                <td class="{% if result_a[field] is not none and result_b[field] is not none and result_a[field] > result_b[field] %}better-value{% endif %}">
+
+                                    {{ result_a[field] if result_a[field] is not none else "—" }}
+
+                                </td>
+
+                                <!-- Назва статистичного показника -->
+                                <td>{{ label }}</td>
+
+                                <!-- Показник другого гравця -->
+                                <td class="{% if result_a[field] is not none and result_b[field] is not none and result_b[field] > result_a[field] %}better-value{% endif %}">
+
+                                    {{ result_b[field] if result_b[field] is not none else "—" }}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        <!-- Порівняння ігрового часу -->
+                        <tr>
+
+                            <td>{{ result_a.minutes | format_minutes }}</td>
+                            <td>Хвилини за гру</td>
+                            <td>{{ result_b.minutes | format_minutes }}</td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <!-- Правий блок: горизонтальна діаграма -->
+                <div class="compare-panel">
+
+                    <!-- Заголовок діаграми -->
+                    <h2>Порівняння за грою</h2>
+
+                    <!-- Контейнер для діаграми -->
+                    <div class="comparison-chart">
+
+                        <!-- Область побудови діаграми -->
+                        <canvas id="comparisonChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <!-- Перевіряємо наявність результатів порівняння -->
+    {% if result_a and result_b %}
+
+        <!-- Зберігаємо статистику першого гравця у форматі JSON -->
+        <script type="application/json" id="player-a-data">
+
+            {{ result_a | tojson }}
+
+        </script>
+
+        <!-- Зберігаємо статистику другого гравця у форматі JSON -->
+        <script type="application/json" id="player-b-data">
+
+            {{ result_b | tojson }}
+
+        </script>
+
+        <script>
+
+            // Отримуємо статистику першого гравця
+            const playerA = JSON.parse(
+                document.getElementById("player-a-data").textContent
+            );
+
+            // Отримуємо статистику другого гравця
+            const playerB = JSON.parse(
+                document.getElementById("player-b-data").textContent
+            );
+
+        </script>
+
+        <!-- Підключаємо файл побудови діаграми -->
+        <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+
+    {% endif %}
+
+    <!-- Налаштовуємо пошук гравців -->
+    <script>
+
+        // Очікуємо повного завантаження сторінки
+        $(document).ready(function () {
+
+            // Додаємо пошук для першого гравця
+            $("#player_a").select2({
+
+                // Початковий текст поля
+                placeholder: "Гравець А",
+
+                // Встановлюємо ширину поля
+                width: "100%",
+
+                // Завжди показуємо поле пошуку
+                minimumResultsForSearch: 0,
+
+                // Налаштовуємо українську мову
+                language: {
+
+                    // Повідомлення, якщо гравця не знайдено
+                    noResults: function () {
+
+                        return "Гравців не знайдено";
+
+                    }
+
+                }
+
+            });
+
+            // Додаємо пошук для другого гравця
+            $("#player_b").select2({
+
+                // Початковий текст поля
+                placeholder: "Гравець Б",
+
+                // Встановлюємо ширину поля
+                width: "100%",
+
+                // Завжди показуємо поле пошуку
+                minimumResultsForSearch: 0,
+
+                // Налаштовуємо українську мову
+                language: {
+
+                    // Повідомлення, якщо гравця не знайдено
+                    noResults: function () {
+
+                        return "Гравців не знайдено";
+
+                    }
+
+                }
+
+            });
+
+            // Обробляємо відкриття випадаючого списку
+            $(document).on("select2:open", function () {
+
+                // Знаходимо відкрите поле пошуку
+                const searchField = document.querySelector(
+                    ".select2-container--open .select2-search__field"
+                );
+
+                // Перевіряємо наявність поля
+                if (searchField) {
+
+                    // Додаємо підказку для користувача
+                    searchField.placeholder = "Введіть ім'я або прізвище...";
+
+                    // Встановлюємо курсор у поле пошуку
+                    searchField.focus();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

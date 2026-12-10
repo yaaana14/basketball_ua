@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UA Hoops — Український баскетбол</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <!-- Логотип вебресурсу -->
+    <a class="logo" href="/">
+
+    <!-- Іконка баскетбольного м'яча -->
+    <span class="logo-ball">🏀</span>
+
+    <!-- Назва вебресурсу -->
+    UA Hoops
+
+    </a>
+        <nav>
+            <a href="/news">Новини</a>
+            <a href="#sections">Гравці</a>
+            <a href="/compare">Порівняння</a>
+            <a href="/hall-of-fame">Зал слави</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+            <h1>
+                Українське баскетбольне<br>
+                коло в одному місці
+            </h1>
+
+            <!-- Форма пошуку баскетболістів -->
+        <form class="search-form" action="/players" method="GET">
+
+            <!-- Поле для введення імені або прізвища -->
+            <input
+                type="text"
+                name="q"
+                placeholder="Пошук гравця за іменем або прізвищем..."
+    >
+
+        <!-- Кнопка запуску пошуку -->
+        <button type="submit">Знайти</button>
+
+        </form>
+        </section>
+
+        <!-- Секція актуальних новин -->
+<section class="news-section" id="news">
+
+    <!-- Заголовок секції -->
+    <h2>Актуальні новини</h2>
+
+    <!-- Контейнер для карток новин -->
+    <div class="news-grid">
+
+        <!-- Перебираємо новини з бази даних -->
+        {% for item in news %}
+
+        <!-- Картка однієї новини -->
+        <article class="news-card">
+
+            <!-- Перевіряємо наявність фотографії -->
+            {% if item.image_url %}
+
+                <!-- Виводимо фотографію новини -->
+                <img class="news-image"
+                     src="{{ item.image_url }}"
+                     alt="{{ item.title }}">
+
+            {% else %}
+
+                <!-- Заглушка за відсутності фотографії -->
+                <div class="news-placeholder">
+                    Зображення відсутнє
+                </div>
+
+            {% endif %}
+
+            <!-- Дата публікації -->
+            <p class="news-date">
+                {{ item.publication_date | format_date }}
+            </p>
+
+            <!-- Заголовок новини -->
+            <h3>{{ item.title }}</h3>
+
+            <!-- Короткий опис новини -->
+            <p class="news-summary">
+                {{ item.summary }}
+            </p>
+
+            <!-- Посилання на повну новину -->
+            <a class="news-link"
+               href="{{ item.source_url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Читати далі →
+            </a>
+
+        </article>
+
+        {% else %}
+
+            <!-- Повідомлення за відсутності новин -->
+            <p>Новини поки відсутні.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Кнопка переходу до всіх новин -->
+    <div class="all-news-container">
+        <a href="/news" class="all-news-button">
+            Усі новини
+        </a>
+    </div>
+
+</section>
+
+        <section id="sections">
+            <h2>Розділи</h2>
+
+            <div class="sections-grid">
+                <a class="section-button" href="/players">
+                    Каталог гравців
+                </a>
+
+                <a class="section-button" href="/compare">
+                    Порівняння<br>Head-to-Head
+                </a>
+
+                <a class="section-button" href="/hall-of-fame">
+                    Зал слави
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html> <!-- Визначаємо тип документа -->
+<html lang="uk"> <!-- Встановлюємо українську мову -->
+
+<head>
+
+    <meta charset="UTF-8"> <!-- Кодування символів -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивність -->
+
+    <title>Каталог баскетболістів | UA Hoops</title> <!-- Назва вкладки -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> <!-- Підключаємо CSS -->
+
+</head>
+
+<body>
+
+    <!-- Навігаційне меню -->
+    <div class="catalog-header">
+
+        <a href="/" class="catalog-logo">🏀 UA Hoops</a> <!-- Логотип -->
+
+        <!-- Посилання на сторінки сайту -->
+        <div class="catalog-nav">
+
+            <a href="/">Головна</a> <!-- Головна сторінка -->
+
+            <a href="/players">Гравці</a> <!-- Каталог гравців -->
+
+            <a href="/compare">Порівняння</a> <!-- Порівняння гравців -->
+
+        </div>
+
+    </div>
+
+    <!-- Основна частина сторінки -->
+    <main class="catalog-container">
+
+        <h1>Каталог баскетболістів</h1> <!-- Заголовок сторінки -->
+
+        <!-- Форма пошуку та фільтрації -->
+        <form action="/players" method="GET" class="catalog-filters">
+
+            <!-- Поле пошуку за іменем або прізвищем -->
+            <input
+                type="text"
+                name="q"
+                value="{{ search }}"
+                placeholder="Ім'я або прізвище гравця"
+            >
+
+            <!-- Випадаючий список ліг -->
+            <select name="league" onchange="this.form.club.value=''; this.form.submit();">
+
+                <option value="">Усі ліги</option> <!-- Початковий варіант -->
+
+                <!-- Перебираємо доступні ліги -->
+                {% for league in leagues %}
+
+                    <!-- Виводимо назву ліги -->
+                    <option value="{{ league.league }}"
+                        {% if selected_league == league.league %}
+                            selected
+                        {% endif %}>
+
+                        {{ league.league }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Випадаючий список команд -->
+            <select name="club">
+
+                <option value="">Усі команди</option> <!-- Початковий варіант -->
+
+                <!-- Перевіряємо наявність чоловічих команд -->
+                {% if clubs | selectattr("gender", "equalto", "men") | list %}
+
+                    <!-- Група чоловічих команд -->
+                    <optgroup label="Чоловічі команди">
+
+                        <!-- Перебираємо всі команди -->
+                        {% for club in clubs %}
+
+                            <!-- Перевіряємо тип команди -->
+                            {% if club.gender == "men" %}
+
+                                <!-- Виводимо чоловічу команду -->
+                                <option value="{{ club.value }}"
+                                    {% if selected_club == club.value %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ club.name }} (чоловіки)
+
+                                </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </optgroup>
+
+                {% endif %}
+
+                <!-- Перевіряємо наявність жіночих команд -->
+                {% if clubs | selectattr("gender", "equalto", "women") | list %}
+
+                    <!-- Група жіночих команд -->
+                    <optgroup label="Жіночі команди">
+
+                        <!-- Перебираємо всі команди -->
+                        {% for club in clubs %}
+
+                            <!-- Перевіряємо тип команди -->
+                            {% if club.gender == "women" %}
+
+                                <!-- Виводимо жіночу команду -->
+                                <option value="{{ club.value }}"
+                                    {% if selected_club == club.value %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ club.name }} (жінки)
+
+                                </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </optgroup>
+
+                {% endif %}
+
+            </select>
+
+            <!-- Кнопка виконання пошуку -->
+            <button type="submit">Знайти</button>
+
+            <!-- Кнопка скидання фільтрів -->
+            <a href="/players" class="reset-button">Скинути</a>
+
+        </form>
+
+        <!-- Виводимо кількість знайдених гравців -->
+        <p class="players-count">
+            Знайдено гравців: {{ players|length }}
+        </p>
+
+        <!-- Контейнер карток баскетболістів -->
+        <div class="players-grid">
+
+            <!-- Перебираємо знайдених гравців -->
+            {% for player in players %}
+
+                <!-- Картка баскетболіста -->
+                <article class="player-card">
+
+                    <!-- Перевіряємо наявність фотографії -->
+                    {% if player.photo_url %}
+
+                        <!-- Виводимо фотографію гравця -->
+                        <img
+                            src="{{ player.photo_url }}"
+                            alt="{{ player.full_name }}"
+                            class="player-photo"
+                        >
+
+                    {% else %}
+
+                        <!-- Значок за відсутності фотографії -->
+                        <div class="player-placeholder">🏀</div>
+
+                    {% endif %}
+
+                    <!-- Ім'я та прізвище баскетболіста -->
+                    <h3>{{ player.full_name }}</h3>
+
+                    <!-- Ігрова позиція -->
+                    <p>{{ player.position or "Позиція не вказана" }}</p>
+
+                    <!-- Перебираємо команди поточного сезону -->
+                    {% for team in player.teams %}
+
+                        <!-- Виводимо назву команди -->
+                        <p><strong>{{ team.name }}</strong></p>
+
+                        <!-- Виводимо назву чемпіонату -->
+                        <p class="player-league">{{ team.league }}</p>
+
+                    {% else %}
+
+                        <!-- Повідомлення за відсутності команди -->
+                        <p>Команду не вказано</p>
+
+                    {% endfor %}
+
+                    <!-- Кнопка переходу до профілю -->
+                    <a href="/player/{{ player.id }}" class="profile-button">
+
+                        Переглянути профіль
+
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <!-- Повідомлення за відсутності результатів -->
+                <p>За вашим запитом гравців не знайдено.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

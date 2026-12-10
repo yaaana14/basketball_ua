@@ -1,0 +1,1281 @@
+
+:root {
+    --purple: #21194f;
+    --orange: #e98019;
+    --beige: #f4ebe0;
+    --white: #ffffff;
+    --gray: #e9e9e9;
+    --border: #dddddd;
+    --text: #222222;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Верхнє меню */
+
+header {
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 5%;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo-ball {
+    font-size: 28px;             
+    background: transparent;   
+    width: auto;                 
+    height: auto;                
+    display: inline-block;       
+    line-height: 1;             
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+/* Основна частина */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* Блок пошуку */
+
+.search-section {
+    background: var(--beige);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    color: var(--purple);
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 20px;
+    max-width: 850px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    font-size: 17px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+}
+
+button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 15px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #cb6d10;
+}
+
+/* Новини */
+
+h2 {
+    color: var(--purple);
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.news-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    background: white;
+}
+
+.news-image {
+    height: 150px;
+    background: var(--gray);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    margin-bottom: 12px;
+}
+
+.news-card h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.news-description {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* Основні розділи */
+
+#sections {
+    margin-top: 38px;
+    margin-bottom: 30px;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.section-button {
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 6px;
+    padding: 24px 15px;
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-button:hover {
+    background: #382b78;
+}
+
+/* Адаптація під телефон */
+
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .search-section {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .search-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .news-grid,
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Верхнє меню каталогу */
+.catalog-header {
+    background: #21194f; /* Фіолетовий фон */
+    padding: 20px 5%; /* Внутрішні відступи */
+    display: flex; /* Розміщення елементів у ряд */
+    justify-content: space-between; /* Відстань між елементами */
+    align-items: center; /* Вертикальне вирівнювання */
+}
+
+/* Логотип сайту */
+.catalog-logo {
+    color: white; /* Білий текст */
+    font-size: 24px; /* Розмір тексту */
+    font-weight: bold; /* Жирний шрифт */
+    text-decoration: none; /* Прибираємо підкреслення */
+}
+
+/* Посилання меню */
+.catalog-nav a {
+    color: white; /* Білий колір */
+    margin-left: 20px; /* Відступ між посиланнями */
+    text-decoration: none; /* Прибираємо підкреслення */
+}
+
+/* Основний контейнер каталогу */
+.catalog-container {
+    max-width: 1200px; /* Максимальна ширина */
+    margin: 30px auto; /* Центруємо контейнер */
+    padding: 0 20px; /* Бічні відступи */
+}
+
+/* Заголовок каталогу */
+.catalog-container h1 {
+    color: #21194f; /* Фіолетовий текст */
+    text-align: center; /* Вирівнювання по центру */
+    margin-bottom: 25px; /* Нижній відступ */
+}
+
+/* Блок пошуку та фільтрації */
+.catalog-filters {
+    display: flex; /* Розташування елементів у ряд */
+    flex-wrap: wrap; /* Перенесення на малих екранах */
+    gap: 12px; /* Відстань між елементами */
+    background: #f4ebe0; /* Бежевий фон */
+    padding: 20px; /* Внутрішні відступи */
+    border-radius: 12px; /* Заокруглення кутів */
+}
+
+/* Поле пошуку та списки */
+.catalog-filters input,
+.catalog-filters select {
+    flex: 1; /* Рівномірний розподіл ширини */
+    min-width: 170px; /* Мінімальна ширина */
+    padding: 12px; /* Внутрішні відступи */
+    border: 1px solid #cccccc; /* Сіра рамка */
+    border-radius: 6px; /* Заокруглення */
+    font-size: 14px; /* Розмір тексту */
+}
+
+/* Кнопка пошуку */
+.catalog-filters button {
+    background: #e98019; /* Помаранчевий фон */
+    color: white; /* Білий текст */
+    border: none; /* Прибираємо рамку */
+    padding: 12px 25px; /* Внутрішні відступи */
+    border-radius: 6px; /* Заокруглення */
+    cursor: pointer; /* Курсор у вигляді руки */
+}
+
+/* Кнопка скидання фільтрів */
+.reset-button {
+    color: #21194f; /* Фіолетовий текст */
+    padding: 12px; /* Внутрішні відступи */
+    text-decoration: none; /* Прибираємо підкреслення */
+}
+
+/* Кількість знайдених записів */
+.players-count {
+    color: #666666; /* Сірий текст */
+    margin: 20px 0; /* Верхній і нижній відступи */
+}
+
+/* Сітка карток гравців */
+.players-grid {
+    display: grid; /* Використовуємо CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Адаптивні стовпці */
+    gap: 20px; /* Відстань між картками */
+}
+
+/* Картка баскетболіста */
+.player-card {
+    background: white; /* Білий фон */
+    border: 1px solid #eeeeee; /* Світла рамка */
+    border-radius: 12px; /* Заокруглення кутів */
+    padding: 15px; /* Внутрішні відступи */
+    text-align: center; /* Центрування тексту */
+    box-shadow: 0 3px 10px #00000012; /* Легка тінь */
+}
+
+/* Фотографія баскетболіста */
+.player-photo {
+    width: 100%; /* Ширина картки */
+    height: 200px; /* Висота фотографії */
+    object-fit: cover; /* Збереження пропорцій */
+    border-radius: 8px; /* Заокруглення */
+}
+
+/* Заглушка замість фотографії */
+.player-placeholder {
+    height: 200px; /* Висота блоку */
+    background: #f4ebe0; /* Бежевий фон */
+    border-radius: 8px; /* Заокруглення */
+    display: flex; /* Гнучке розташування */
+    justify-content: center; /* Горизонтальне центрування */
+    align-items: center; /* Вертикальне центрування */
+    font-size: 65px; /* Розмір баскетбольного м'яча */
+}
+
+/* Ім'я гравця */
+.player-card h3 {
+    color: #21194f; /* Фіолетовий текст */
+    margin: 15px 0 10px; /* Відступи */
+}
+
+/* Інформація про гравця */
+.player-card p {
+    font-size: 14px; /* Розмір тексту */
+    margin: 8px 0; /* Відступи */
+}
+
+/* Назва ліги */
+.player-league {
+    color: #777777; /* Сірий текст */
+}
+
+/* Кнопка перегляду профілю */
+.profile-button {
+    display: block; /* Блок на всю доступну ширину */
+    background: #21194f; /* Фіолетовий фон */
+    color: white; /* Білий текст */
+    padding: 10px; /* Внутрішні відступи */
+    margin-top: 15px; /* Верхній відступ */
+    border-radius: 6px; /* Заокруглення */
+    text-decoration: none; /* Прибираємо підкреслення */
+}
+
+/* Ефект наведення на кнопку */
+.profile-button:hover {
+    background: #e98019; /* Помаранчевий фон при наведенні */
+}
+
+/* Посилання для повернення до каталогу */
+.back-link {
+    color: #21194f; /* Колір тексту */
+    text-decoration: none; /* Прибираємо підкреслення */
+    font-weight: bold; /* Жирний шрифт */
+}
+
+/* Основний блок інформації про гравця */
+.profile-info {
+    display: flex; /* Розташовуємо фото та текст поруч */
+    flex-wrap: wrap; /* Дозволяємо перенесення елементів */
+    gap: 30px; /* Відстань між блоками */
+    background: #f4ebe0; /* Бежевий фон */
+    padding: 30px; /* Внутрішні відступи */
+    border-radius: 12px; /* Заокруглення кутів */
+    margin-top: 20px; /* Верхній відступ */
+}
+
+/* Блок фотографії */
+.profile-image {
+    width: 250px; /* Ширина фотографії */
+    max-width: 100%; /* Обмежуємо ширину */
+}
+
+/* Фотографія гравця */
+.profile-image img {
+    width: 100%; /* Ширина зображення */
+    height: 300px; /* Висота зображення */
+    object-fit: cover; /* Зберігаємо пропорції */
+    border-radius: 10px; /* Заокруглення */
+}
+
+/* Заглушка фотографії */
+.profile-image .player-placeholder {
+    height: 300px; /* Висота заглушки */
+    background: white; /* Білий фон */
+}
+
+/* Персональні характеристики */
+.profile-details {
+    flex: 1; /* Займаємо вільний простір */
+}
+
+/* Ім'я баскетболіста */
+.profile-details h1 {
+    color: #21194f; /* Фіолетовий колір */
+    text-align: left; /* Вирівнювання ліворуч */
+}
+
+/* Рядки характеристик */
+.profile-details p {
+    margin: 12px 0; /* Відстань між рядками */
+}
+
+/* Розділи профілю */
+.profile-section {
+    background: white; /* Білий фон */
+    margin-top: 25px; /* Верхній відступ */
+    padding: 25px; /* Внутрішні відступи */
+    border-radius: 12px; /* Заокруглення */
+    border: 1px solid #dddddd; /* Світла рамка */
+}
+
+/* Заголовки розділів */
+.profile-section h2 {
+    color: #21194f; /* Фіолетовий текст */
+    margin-bottom: 20px; /* Нижній відступ */
+    border-left: 5px solid #e98019; /* Помаранчевий акцент */
+    padding-left: 12px; /* Відступ від лінії */
+}
+
+/* Таблиці профілю */
+.profile-table {
+    width: 100%; /* Ширина таблиці */
+    border-collapse: collapse; /* Об'єднуємо рамки */
+}
+
+/* Заголовки таблиці */
+.profile-table th {
+    background: #21194f; /* Фіолетовий фон */
+    color: white; /* Білий текст */
+    padding: 12px; /* Внутрішні відступи */
+}
+
+/* Комірки таблиці */
+.profile-table td {
+    padding: 12px; /* Внутрішні відступи */
+    border-bottom: 1px solid #dddddd; /* Нижня рамка */
+    text-align: center; /* Центрування тексту */
+}
+
+/* Фон парних рядків таблиці */
+.profile-table tr:nth-child(even) {
+    background: #f4ebe0; /* Бежевий фон */
+}
+
+/* Прокручування широкої таблиці */
+.table-scroll {
+    overflow-x: auto; /* Горизонтальне прокручування */
+}
+/* Пояснення до ігрової статистики */
+.stats-note {
+    color: #777777; /* Колір тексту */
+    font-size: 14px; /* Розмір тексту */
+    margin-bottom: 15px; /* Відступ від таблиці */
+}
+
+/* Форма порівняння гравців */
+.compare-form {
+    display: flex; /* Розташовуємо елементи в ряд */
+    align-items: center; /* Вирівнюємо елементи */
+    gap: 15px; /* Відстань між елементами */
+    margin: 30px 0; /* Зовнішні відступи */
+    flex-wrap: wrap; /* Дозволяємо перенесення елементів */
+}
+
+/* Випадаючі списки */
+.compare-form select {
+    flex: 1; /* Розподіляємо доступну ширину */
+    min-width: 170px; /* Мінімальна ширина */
+    width: 0; /* Запобігаємо надмірному розширенню */
+    height: 55px; /* Висота списку */
+    padding: 10px; /* Внутрішні відступи */
+    border: 1px solid #c5c5cf; /* Рамка */
+    border-radius: 8px; /* Заокруглення кутів */
+    background-color: white; /* Білий фон */
+    color: #21194f; /* Колір тексту */
+    font-size: 16px; /* Розмір тексту */
+    cursor: pointer; /* Вигляд курсора */
+}
+
+/* Напис VS */
+.compare-vs {
+    color: #e98019; /* Помаранчевий колір */
+    font-size: 22px; /* Розмір тексту */
+    font-weight: bold; /* Напівжирний текст */
+}
+
+/* Кнопка порівняння */
+.compare-button {
+    height: 55px; /* Висота кнопки */
+    padding: 0 25px; /* Внутрішні відступи */
+    background-color: #e98019; /* Помаранчевий фон */
+    color: white; /* Білий текст */
+    border: none; /* Прибираємо рамку */
+    border-radius: 8px; /* Заокруглення кутів */
+    font-size: 16px; /* Розмір тексту */
+    font-weight: bold; /* Напівжирний текст */
+    cursor: pointer; /* Вигляд курсора */
+}
+
+/* Кнопка при наведенні курсора */
+.compare-button:hover {
+    background-color: #cf6c10; /* Темніший помаранчевий */
+}
+
+/* Початкове повідомлення */
+.compare-empty {
+    padding: 40px; /* Внутрішні відступи */
+    background-color: white; /* Білий фон */
+    border: 1px solid #c5c5cf; /* Рамка */
+    border-radius: 8px; /* Заокруглення кутів */
+    text-align: center; /* Вирівнюємо текст по центру */
+    color: #666666; /* Сірий колір тексту */
+}
+
+/* Адаптація для мобільних пристроїв */
+@media (max-width: 600px) {
+
+    .compare-form {
+        flex-direction: column; /* Розташовуємо елементи вертикально */
+    }
+
+    .compare-form select,
+    .compare-button {
+        width: 100%; /* Використовуємо всю ширину */
+        box-sizing: border-box; /* Враховуємо відступи */
+        flex: auto; /* Зберігаємо висоту елементів */
+    }
+}
+
+/* Контейнер вибору чемпіонатів */
+.compare-leagues {
+    display: flex; /* Розташовуємо елементи в ряд */
+    align-items: flex-end; /* Вирівнюємо елементи знизу */
+    gap: 15px; /* Відступ між елементами */
+    margin-bottom: 25px; /* Нижній відступ */
+    flex-wrap: wrap; /* Дозволяємо перенесення елементів */
+}
+
+/* Блок вибору чемпіонату */
+.league-field {
+    flex: 1; /* Розподіляємо доступну ширину */
+    min-width: 220px; /* Мінімальна ширина */
+    display: flex; /* Використовуємо гнучке розташування */
+    flex-direction: column; /* Розташовуємо елементи вертикально */
+    gap: 8px; /* Відступ між підписом та списком */
+}
+
+/* Підпис чемпіонату */
+.league-field label {
+    color: #21194f; /* Фіолетовий колір */
+    font-weight: bold; /* Напівжирний текст */
+}
+
+/* Випадаючий список чемпіонатів */
+.league-field select {
+    width: 100%; /* Ширина списку */
+    height: 55px; /* Висота списку */
+    padding: 10px; /* Внутрішні відступи */
+    border: 1px solid #c5c5cf; /* Рамка */
+    border-radius: 8px; /* Заокруглення */
+    background-color: white; /* Білий фон */
+    color: #21194f; /* Колір тексту */
+    font-size: 16px; /* Розмір тексту */
+    box-sizing: border-box; /* Враховуємо відступи */
+}
+
+/* Повідомлення для користувача */
+.compare-warning {
+    background-color: #fff3e0; /* Світло-помаранчевий фон */
+    border-left: 4px solid #e98019; /* Помаранчева смужка */
+    padding: 15px; /* Внутрішні відступи */
+    margin: 20px 0; /* Зовнішні відступи */
+    border-radius: 6px; /* Заокруглення */
+    color: #805000; /* Колір тексту */
+}
+
+/* Контейнер результатів порівняння */
+.compare-results {
+    display: grid; /* Використовуємо сітку */
+    grid-template-columns: 1fr 1fr; /* Створюємо дві колонки */
+    gap: 20px; /* Відстань між блоками */
+    margin-top: 30px; /* Верхній відступ */
+}
+
+/* Блок результатів */
+.compare-panel {
+    background-color: white; /* Білий фон */
+    border: 1px solid #c5c5cf; /* Рамка */
+    border-radius: 8px; /* Заокруглення кутів */
+    padding: 20px; /* Внутрішні відступи */
+    min-width: 0; /* Запобігаємо розширенню блока */
+}
+
+/* Заголовок блока */
+.compare-panel h2 {
+    color: #21194f; /* Фіолетовий колір */
+    font-size: 20px; /* Розмір заголовка */
+    margin-bottom: 20px; /* Нижній відступ */
+}
+
+/* Таблиця порівняння */
+.comparison-table {
+    width: 100%; /* Ширина таблиці */
+    border-collapse: separate; /* Окремі комірки */
+    border-spacing: 5px 10px; /* Відстань між комірками */
+    text-align: center; /* Вирівнювання тексту */
+}
+
+/* Заголовки таблиці */
+.comparison-table th {
+    color: #21194f; /* Фіолетовий текст */
+    padding: 10px; /* Внутрішні відступи */
+}
+
+/* Комірки таблиці */
+.comparison-table td {
+    padding: 12px 8px; /* Внутрішні відступи */
+    font-size: 15px; /* Розмір тексту */
+}
+
+/* Назви статистичних показників */
+.comparison-table td:nth-child(2) {
+    color: #666666; /* Сірий текст */
+}
+
+/* Підсвічування більшого показника */
+.better-value {
+    background-color: #fbe2cc; /* Світло-помаранчевий фон */
+    font-weight: bold; /* Напівжирний текст */
+}
+
+/* Адаптація для невеликих екранів */
+@media (max-width: 800px) {
+
+    .compare-results {
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+
+}
+
+/* Контейнер горизонтальної діаграми */
+.comparison-chart {
+    position: relative; /* Позиціонування */
+    width: 100%; /* Ширина діаграми */
+    height: 450px; /* Висота діаграми */
+    margin-top: 20px; /* Верхній відступ */
+}
+
+/* Адаптація діаграми для мобільних пристроїв */
+@media (max-width: 600px) {
+
+    .comparison-chart {
+        height: 300px; /* Зменшуємо висоту діаграми */
+    }
+
+}
+/* ===================================== */
+/* ЗАЛ СЛАВИ УКРАЇНСЬКОГО БАСКЕТБОЛУ      */
+/* ===================================== */
+
+
+/* Основний контейнер сторінки */
+.hall-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+
+/* Верхній інформаційний блок */
+.hall-banner {
+    background-color: #21194f;
+    color: white;
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+
+/* Заголовок сторінки */
+.hall-banner h1 {
+    font-size: 34px;
+    margin: 0 0 15px;
+}
+
+
+/* Підзаголовок сторінки */
+.hall-banner p {
+    font-size: 18px;
+    color: #f4ebe0;
+    margin: 0;
+}
+
+
+/* Контейнер кнопок фільтрації */
+.hall-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+
+/* Кнопки категорій */
+.hall-filter {
+    background-color: #f4ebe0;
+    color: #21194f;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+
+/* Активна категорія та наведення */
+.hall-filter:hover,
+.hall-active {
+    background-color: #e98019;
+    color: white;
+}
+
+
+/* Кількість записів */
+.hall-count {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+
+/* Сітка інформаційних карток */
+.hall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* Інформаційна картка */
+.hall-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+
+/* Ефект наведення на картку */
+.hall-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Фотографія спортсмена */
+.hall-photo {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+
+/* Блок за відсутності фотографії */
+.hall-placeholder {
+    height: 180px;
+    background-color: #f4ebe0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+
+/* Текстова частина картки */
+.hall-card-content {
+    padding: 22px;
+    flex: 1;
+}
+
+
+/* Назва категорії */
+.hall-category {
+    display: inline-block;
+    color: #e98019;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* Назва спортсмена або досягнення */
+.hall-card h2 {
+    color: #21194f;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+
+/* Рік досягнення */
+.hall-year {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+
+/* Опис досягнення */
+.hall-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+
+/* Посилання на джерело */
+.hall-source {
+    display: inline-block;
+    background-color: #21194f;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin: 4px 4px 4px 0;
+}
+
+
+/* Ефект наведення на посилання */
+.hall-source:hover {
+    background-color: #e98019;
+}
+
+
+/* Адаптація під планшети */
+@media (max-width: 1000px) {
+
+    .hall-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Адаптація під мобільні телефони */
+@media (max-width: 600px) {
+
+    .hall-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hall-banner h1 {
+        font-size: 24px;
+    }
+
+    .hall-container {
+        padding: 0 15px;
+    }
+
+    .hall-filter {
+        padding: 10px 15px;
+    }
+
+}
+/* Секція актуальних новин */
+.news-section {
+    margin-top: 35px;
+    margin-bottom: 40px;
+}
+
+/* Заголовок секції */
+.news-section h2 {
+    color: #21194f;
+    margin-bottom: 20px;
+}
+
+/* Сітка з трьох карток */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Картка новини */
+.news-card {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+/* Ефект при наведенні на картку */
+.news-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+}
+
+/* Фотографія новини */
+.news-image {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Заглушка для відсутньої фотографії */
+.news-placeholder {
+    height: 200px;
+    background-color: #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    border-radius: 5px;
+}
+
+/* Дата публікації */
+.news-date {
+    font-size: 13px;
+    color: #888888;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+/* Заголовок новини */
+.news-card h3 {
+    color: #21194f;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* Короткий опис */
+.news-summary {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Посилання на повну новину */
+.news-link {
+    color: #e98019;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: auto;
+}
+
+/* Ефект наведення на посилання */
+.news-link:hover {
+    text-decoration: underline;
+}
+
+/* Контейнер кнопки всіх новин */
+.all-news-container {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Кнопка всіх новин */
+.all-news-button {
+    display: inline-block;
+    background-color: #21194f;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Ефект наведення на кнопку */
+.all-news-button:hover {
+    background-color: #e98019;
+}
+
+/* Адаптація для планшетів */
+@media (max-width: 900px) {
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Адаптація для мобільних телефонів */
+@media (max-width: 600px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* СТОРІНКА ВСІХ НОВИН                  
+
+/* Основний контейнер сторінки */
+.all-news-page {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+/* Верхній інформаційний блок */
+.news-banner {
+    background-color: #21194f;
+    color: white;
+    padding: 40px 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Заголовок сторінки */
+.news-banner h1 {
+    color: #ffffff;    
+    font-size: 34px;      
+    font-weight: bold;  
+    margin: 0 0 15px;    
+    text-align: center;   
+}
+
+/* Підзаголовок сторінки */
+.news-banner p {
+    font-size: 18px;
+    color: #f4ebe0;
+    margin: 0;
+}
+
+/* Кількість знайдених новин */
+.news-count {
+    color: #666666;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* Інформація про джерело новин */
+.news-source-info {
+    text-align: center;
+    color: #777777;
+    margin-top: 35px;
+    margin-bottom: 30px;
+}
+
+/* Посилання на сайт ФБУ */
+.news-source-info a {
+    color: #21194f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Ефект наведення на посилання */
+.news-source-info a:hover {
+    color: #e98019;
+}
+
+/* Адаптація під мобільні пристрої */
+@media (max-width: 600px) {
+
+    .all-news-page {
+        padding: 0 15px;
+    }
+
+    .news-banner h1 {
+        font-size: 24px;
+    }
+
+    .news-banner p {
+        font-size: 16px;
+    }
+
+}
+/* Адаптація таблиць для мобільних пристроїв */
+@media (max-width: 768px) {
+
+    /* Основний контейнер сторінки */
+    .catalog-container {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Секції профілю гравця */
+    .profile-section {
+        padding: 12px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Заголовки секцій */
+    .profile-section h2 {
+        font-size: 21px;
+    }
+
+    /* Загальні налаштування таблиць */
+    .profile-table {
+        width: 100%;
+        font-size: 12px;
+        border-collapse: collapse;
+    }
+
+    /* Комірки таблиць */
+    .profile-table th,
+    .profile-table td {
+        padding: 8px 5px;
+        overflow-wrap: break-word;
+    }
+
+    /* Таблиця історії кар'єри */
+    .profile-section > .profile-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    /* Стовпець сезону */
+    .profile-section > .profile-table th:first-child {
+        width: 22%;
+    }
+
+    /* Стовпець команди */
+    .profile-section > .profile-table th:nth-child(2) {
+        width: 43%;
+    }
+
+    /* Стовпець чемпіонату */
+    .profile-section > .profile-table th:nth-child(3) {
+        width: 35%;
+    }
+
+    /* Контейнер великих статистичних таблиць */
+    .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Зберігаємо читабельність статистики */
+    .table-scroll .profile-table {
+        min-width: 650px;
+    }
+
+    /* Контейнер результатів порівняння */
+    .compare-results {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Панель порівняння */
+    .compare-panel {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Таблиця порівняння */
+    .comparison-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        font-size: 12px;
+    }
+
+    /* Комірки таблиці порівняння */
+    .comparison-table th,
+    .comparison-table td {
+        padding: 8px 4px;
+        overflow-wrap: break-word;
+    }
+}
+/* Адаптація статистичних таблиць */
+@media (max-width: 768px) {
+
+    /* Обмежуємо ширину секції профілю */
+    .profile-section {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Дозволяємо горизонтальне прокручування */
+    .table-scroll {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    /* Зберігаємо нормальну ширину таблиці */
+    .table-scroll .profile-table {
+        width: 100%;
+        min-width: 850px;
+        table-layout: auto;
+    }
+
+    /* Забороняємо перенесення числових показників */
+    .table-scroll th,
+    .table-scroll td {
+        white-space: nowrap;
+        padding: 10px;
+    }
+
+    /* Налаштовуємо смужку прокручування */
+    .table-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track {
+        background: #eeeeee;
+        border-radius: 5px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+        background: #241b50;
+        border-radius: 5px;
+    }
+
+    /* Підказка для користувача */
+    .table-scroll::before {
+        content: "← Гортайте таблицю горизонтально →";
+        display: block;
+        font-size: 12px;
+        color: #777777;
+        margin-bottom: 10px;
+    }
+}

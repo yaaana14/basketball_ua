@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <!-- Кодування українських символів -->
+    <meta charset="UTF-8">
+
+    <!-- Адаптація під різні пристрої -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Назва вкладки браузера -->
+    <title>Зал слави | UA Hoops</title>
+
+    <!-- Підключаємо CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Навігаційне меню -->
+    <div class="catalog-header">
+
+        <!-- Логотип сайту -->
+        <a href="/" class="catalog-logo">🏀 UA Hoops</a>
+
+        <!-- Посилання на сторінки сайту -->
+        <div class="catalog-nav">
+
+            <a href="/">Головна</a>
+            <a href="/players">Гравці</a>
+            <a href="/compare">Порівняння</a>
+            <a href="/hall-of-fame">Зал слави</a>
+
+        </div>
+
+    </div>
+
+    <!-- Основна частина сторінки -->
+    <main class="hall-container">
+
+        <!-- Заголовок сторінки -->
+        <section class="hall-banner">
+
+            <h1>🏆 Зал слави українського баскетболу</h1>
+
+            <p>
+                Видатні спортсмени, легендарні перемоги,
+                історичні досягнення та рекорди.
+            </p>
+
+        </section>
+
+        <!-- Фільтрація за категоріями -->
+        <div class="hall-filters">
+
+            <!-- Кнопка відображення всіх записів -->
+            <a href="/hall-of-fame"
+               class="hall-filter {% if not selected_category %}hall-active{% endif %}">
+
+                Усі
+
+            </a>
+
+            <!-- Перебираємо категорії з бази даних -->
+            {% for category in categories %}
+
+                <!-- Створюємо посилання для кожної категорії -->
+                <a href="{{ url_for('hall_of_fame', category=category.category) }}"
+                   class="hall-filter {% if selected_category == category.category %}hall-active{% endif %}">
+
+                    {{ category.category }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Виводимо кількість знайдених записів -->
+        <p class="hall-count">
+            Знайдено записів: {{ records|length }}
+        </p>
+
+        <!-- Контейнер інформаційних карток -->
+        <div class="hall-grid">
+
+            <!-- Перебираємо записи з бази даних -->
+            {% for record in records %}
+
+                <!-- Картка одного запису -->
+                <article class="hall-card">
+
+                    <!-- Перевіряємо наявність фотографії -->
+                    {% if record.photo_url %}
+
+                        <img src="{{ record.photo_url }}"
+                             alt="{{ record.title }}"
+                             class="hall-photo">
+
+                    {% else %}
+
+                        <!-- Якщо фотографія відсутня -->
+                        <div class="hall-placeholder">
+
+                            {% if record.category == "Видатні гравці" %}
+
+                                🏀
+
+                            {% elif record.category == "Історичні досягнення" %}
+
+                                🏆
+
+                            {% else %}
+
+                                🥇
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Текстова частина картки -->
+                    <div class="hall-card-content">
+
+                        <!-- Категорія запису -->
+                        <span class="hall-category">
+                            {{ record.category }}
+                        </span>
+
+                        <!-- Назва запису -->
+                        <h2>{{ record.title }}</h2>
+
+                        <!-- Рік досягнення -->
+                        {% if record.year %}
+
+                            <p class="hall-year">
+                                {{ record.year }} рік
+                            </p>
+
+                        {% endif %}
+
+                        <!-- Опис спортсмена або досягнення -->
+                        <p class="hall-description">
+                            {{ record.description }}
+                        </p>
+
+                        <!-- Посилання на профіль гравця -->
+                        {% if record.player_id %}
+
+                            <a href="/player/{{ record.player_id }}"
+                               class="hall-source">
+
+                                Профіль гравця
+
+                            </a>
+
+                        {% endif %}
+
+                        <!-- Посилання на джерело інформації -->
+                        {% if record.source_url %}
+
+                            <a href="{{ record.source_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="hall-source">
+
+                                Детальніше →
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <!-- Повідомлення за відсутності записів -->
+                <p>У цій категорії поки немає записів.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

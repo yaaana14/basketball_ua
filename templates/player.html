@@ -1,0 +1,199 @@
+
+<!DOCTYPE html> <!-- Визначаємо тип документа -->
+<html lang="uk"> <!-- Встановлюємо українську мову -->
+<head>
+    <meta charset="UTF-8"> <!-- Кодування символів -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивність -->
+    <title>{{ player.full_name }} | UA Hoops</title> <!-- Назва вкладки -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> <!-- Підключаємо стилі -->
+</head>
+<body>
+
+    <!-- Верхнє навігаційне меню -->
+    <div class="catalog-header">
+        <a href="/" class="catalog-logo">🏀 UA Hoops</a> <!-- Логотип -->
+        <div class="catalog-nav">
+            <a href="/">Головна</a> <!-- Головна сторінка -->
+            <a href="/players">Гравці</a> <!-- Каталог гравців -->
+        </div>
+    </div>
+
+    <!-- Основний контейнер сторінки -->
+    <main class="catalog-container">
+
+        <a href="/players" class="back-link">← До каталогу</a> <!-- Повернення назад -->
+
+        <!-- Блок персональної інформації -->
+        <div class="profile-info">
+
+            <!-- Блок фотографії -->
+            <div class="profile-image">
+
+                {% if player.photo_url %} <!-- Якщо фотографія є -->
+                    <img src="{{ player.photo_url }}" alt="{{ player.full_name }}">
+                {% else %} <!-- Якщо фотографії немає -->
+                    <div class="player-placeholder">🏀</div>
+                {% endif %}
+
+            </div>
+
+            <!-- Блок характеристик гравця -->
+            <div class="profile-details">
+
+                <h1>{{ player.full_name }}</h1> <!-- Ім'я гравця -->
+
+                <p><strong>Дата народження:</strong> {{ player.birth_date or "Не вказано" }}</p>
+                <!-- Відображаємо зріст у сантиметрах -->
+                <p><strong>Зріст:</strong> {{ player.height ~ " см" if player.height else "Не вказано" }}</p>
+                <!-- Відображаємо вагу в кілограмах -->
+                <p><strong>Вага:</strong> {{ "%g"|format(player.weight) ~ " кг" if player.weight else "Не вказано" }}</p>
+                <p><strong>Позиція:</strong> {{ player.position or "Не вказано" }}</p>
+
+                <!-- Посилання на офіційне джерело -->
+                <a href="{{ player.source_url }}" target="_blank" rel="noopener" class="profile-button">
+                    Офіційний профіль ФБУ
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Розділ історії кар'єри -->
+        <section class="profile-section">
+
+            <h2>Історія кар'єри</h2> <!-- Заголовок розділу -->
+
+            <table class="profile-table">
+                <tr> <!-- Заголовки стовпців -->
+                    <th>Сезон</th>
+                    <th>Команда</th>
+                    <th>Чемпіонат</th>
+                </tr>
+
+                {% for item in career %} <!-- Перебираємо записи кар'єри -->
+                    <tr>
+                        <td>{{ item.season }}</td> <!-- Сезон -->
+                        <td>{{ item.name }}</td> <!-- Команда -->
+                        <td>{{ item.league }}</td> <!-- Чемпіонат -->
+                    </tr>
+                {% else %} <!-- Якщо записів немає -->
+                    <tr>
+                        <td colspan="3">Дані відсутні</td>
+                    </tr>
+                {% endfor %}
+
+            </table>
+        </section>
+
+        <!-- Розділ ігрової статистики -->
+        <section class="profile-section">
+
+            <h2>Ігрова статистика</h2> <!-- Заголовок розділу -->
+            <!-- Пояснення статистичних показників -->
+            <p class="stats-note">
+                Статистичні показники наведені в середньому за матч,
+                крім кількості зіграних ігор.
+            </p>
+
+            <div class="table-scroll">
+                <table class="profile-table">
+
+                    <tr> <!-- Заголовки таблиці -->
+                        <th>Сезон</th>
+                        <th>Команда</th>
+                        <th>Ліга</th>
+                        <th>Ігри</th>
+                        <th>Хвилини</th>
+                        <th>Очки</th>
+                        <th>Підбирання</th>
+                        <th>Передачі</th>
+                        <th>Ефективність</th>
+                    </tr>
+
+                    {% for item in statistics %} <!-- Перебираємо статистику -->
+                        <tr>
+                            <td>{{ item.season }}</td> <!-- Сезон -->
+                            <td>{{ item.name }}</td> <!-- Команда -->
+                            <td>{{ item.league }}</td> <!-- Ліга -->
+                            <td>{{ item.games if item.games is not none else "—" }}</td> <!-- Ігри -->
+                            <td>{{ item.minutes | format_minutes }}</td> <!-- Хвилини та секунди -->
+                            <td>{{ item.points if item.points is not none else "—" }}</td> <!-- Очки -->
+                            <td>{{ item.rebounds if item.rebounds is not none else "—" }}</td> <!-- Підбирання -->
+                            <td>{{ item.assists if item.assists is not none else "—" }}</td> <!-- Передачі -->
+                            <td>{{ item.efficiency if item.efficiency is not none else "—" }}</td> <!-- Ефективність -->
+                        </tr>
+                    {% else %} <!-- Якщо статистики немає -->
+                        <tr>
+                            <td colspan="9">Статистику ще не завантажено</td>
+                        </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+        </section>
+
+
+<!-- Секція розширеної статистики -->
+<section class="profile-section">
+
+    <h2>Розширена статистика</h2> <!-- Заголовок секції -->
+
+    <!-- Пояснення статистичних показників -->
+    <p class="stats-note">
+        Середні показники за матч та відсотки влучань.
+    </p>
+
+    <div class="table-scroll"> <!-- Контейнер для прокручування таблиці -->
+
+        <table class="profile-table"> <!-- Таблиця статистики -->
+
+            <tr> <!-- Заголовки стовпців -->
+                <th>Сезон</th>
+                <th>Команда</th>
+                <th>Перехоплення</th>
+                <th>Блок-шоти</th>
+                <th>Втрати</th>
+                <th>Влучання з гри (%)</th>
+                <th>Триочкові (%)</th>
+                <th>Штрафні (%)</th>
+            </tr>
+
+            {% for item in statistics %} <!-- Перебираємо записи статистики -->
+
+            <tr> <!-- Рядок статистики гравця -->
+
+                <td>{{ item.season }}</td> <!-- Сезон -->
+
+                <td>{{ item.name }}</td> <!-- Назва команди -->
+
+                <td>{{ item.steals if item.steals is not none else "—" }}</td> <!-- Перехоплення -->
+
+                <td>{{ item.blocks if item.blocks is not none else "—" }}</td> <!-- Блок-шоти -->
+
+                <td>{{ item.turnovers if item.turnovers is not none else "—" }}</td> <!-- Втрати -->
+
+                <td>{{ item.fg_percent if item.fg_percent is not none else "—" }}</td> <!-- Влучання з гри -->
+
+                <td>{{ item.three_percent if item.three_percent is not none else "—" }}</td> <!-- Триочкові -->
+
+                <td>{{ item.ft_percent if item.ft_percent is not none else "—" }}</td> <!-- Штрафні -->
+
+            </tr>
+
+            {% else %} <!-- Якщо статистика відсутня -->
+
+            <tr>
+                <td colspan="8">Статистику ще не завантажено</td>
+            </tr>
+
+            {% endfor %} <!-- Завершуємо цикл -->
+
+        </table>
+
+    </div>
+
+</section>
+
+
+    </main>
+</body>
+</html>

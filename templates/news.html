@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <!-- Кодування українських символів -->
+    <meta charset="UTF-8">
+
+    <!-- Адаптація під різні екрани -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Назва вкладки браузера -->
+    <title>Новини | UA Hoops</title>
+
+    <!-- Підключаємо файл стилів -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Навігаційне меню -->
+    <div class="catalog-header">
+
+        <!-- Логотип сайту -->
+        <a href="/" class="catalog-logo">🏀 UA Hoops</a>
+
+        <!-- Посилання на інші сторінки -->
+        <div class="catalog-nav">
+
+            <a href="/">Головна</a>
+            <a href="/news">Новини</a>
+            <a href="/players">Гравці</a>
+            <a href="/compare">Порівняння</a>
+            <a href="/hall-of-fame">Зал слави</a>
+
+        </div>
+
+    </div>
+
+    <!-- Основна частина сторінки -->
+    <main class="all-news-page">
+
+        <!-- Верхній інформаційний блок -->
+        <section class="news-banner">
+
+            <h1>Новини українського баскетболу</h1>
+
+            <p>
+                Актуальні події, результати матчів,
+                інтерв'ю та новини чемпіонатів України.
+            </p>
+
+        </section>
+
+        <!-- Кількість новин у базі даних -->
+        <p class="news-count">
+            Знайдено новин: {{ news|length }}
+        </p>
+
+        <!-- Контейнер карток новин -->
+        <div class="news-grid">
+
+            <!-- Перебираємо всі новини -->
+            {% for item in news %}
+
+                <!-- Картка однієї новини -->
+                <article class="news-card">
+
+                    <!-- Перевіряємо наявність фотографії -->
+                    {% if item.image_url %}
+
+                        <!-- Виводимо фотографію -->
+                        <img src="{{ item.image_url }}"
+                             alt="{{ item.title }}"
+                             class="news-image"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <!-- Заглушка за відсутності фото -->
+                        <div class="news-placeholder">
+                            Зображення відсутнє
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Дата публікації -->
+                    <p class="news-date">
+                        {{ item.publication_date | format_date }}
+                    </p>
+
+                    <!-- Заголовок новини -->
+                    <h3>{{ item.title }}</h3>
+
+                    <!-- Короткий опис новини -->
+                    <p class="news-summary">
+                        {{ item.summary or "" }}
+                    </p>
+
+                    <!-- Посилання на оригінальну новину -->
+                    <a href="{{ item.source_url }}"
+                       class="news-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Читати далі →
+
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <!-- Повідомлення за відсутності новин -->
+                <p>Новини поки відсутні.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Інформація про джерело новин -->
+        <p class="news-source-info">
+
+            Джерело інформації:
+
+            <a href="https://fbu.ua/news"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Федерація баскетболу України
+
+            </a>
+
+        </p>
+
+    </main>
+
+</body>
+
+</html>

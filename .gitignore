@@ -1,0 +1,50 @@
+# Віртуальне середовище Python
+venv/
+.venv/
+
+# Кеш Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Резервні копії
+backups/
+basketball_backup.db
+basketball_before_*.db
+
+# Допоміжні файли розробки
+development/
+
+# Тимчасові файли тестування
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Тимчасові файли SQLite
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Налаштування редактора
+.vscode/
+.idea/
+
+# Конфіденційні налаштування
+.env
+.env.local
+
+# Системні файли
+.DS_Store
+Thumbs.db
+
+# Допоміжні файли дослідження API ФБУ
+data/*.html
+data/*.txt
+data/*.js
+
+# Дані гравців — не публікуємо без перевірки
+data/players.json
+basketball.db
+
+# Локальні налаштування API
+/config.py
