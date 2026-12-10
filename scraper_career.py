@@ -1,3 +1,4 @@
+from fix_teams import clean_name, key
 from config import API_KEY  # Підключаємо ключ API
 import requests  # Підключаємо бібліотеку HTTP-запитів
 import re  # Підключаємо пошук за шаблоном
@@ -36,38 +37,70 @@ def get_minutes(value):
 # Функція нормалізації назв команд
 def normalize(value):
 
-    value = value.casefold()  # Переводимо текст у нижній регістр
+    # Очищаємо назву команди
+    value = key(value)
 
-    value = value.replace("i", "і")  # Замінюємо латинську літеру
+    # Замінюємо латинську літеру
+    value = value.replace("i", "і")
 
-    value = value.replace("м.", "")  # Прибираємо скорочення міста
+    # Прибираємо скорочення міста
+    value = value.replace("м.", "")
 
-    return "".join(c for c in value if c.isalnum())  # Прибираємо розділові знаки
+    # Прибираємо розділові знаки
+    return "".join(
+        c for c in value if c.isalnum()
+    )
 
 
 # Функція уточнення назви чемпіонату
-def normalize_league(league, league_id):
+# Функція нормалізації назв чемпіонатів
+def normalize_league(league, league_id=None):
 
-    league = " ".join(league.split())  # Прибираємо зайві пробіли
+    # Прибираємо зайві пробіли
+    league = " ".join(league.split())
 
-    # Уточнюємо назву жіночої Суперліги
-    if league.casefold() == "суперліга жінки":
-        return "Жіноча Суперліга"
+    # Переводимо назву в нижній регістр
+    key = league.casefold()
 
-    # Уточнюємо назву чоловічої Суперліги
-    if league.casefold() == "суперліга чоловіки":
-        return "Чоловіча Суперліга"
+    # Словник альтернативних назв чемпіонатів
+    aliases = {
+        "суперліга жінки": "Жіноча Суперліга",
+        "суперліга (жінки)": "Жіноча Суперліга",
+        "жіноча суперліга": "Жіноча Суперліга",
 
-    # Уточнюємо назви основних чемпіонатів
-    if league in ("Вища ліга", "Суперліга"):
+        "суперліга чоловіки": "Чоловіча Суперліга",
+        "суперліга (чоловіки)": "Чоловіча Суперліга",
+        "чоловіча суперліга": "Чоловіча Суперліга",
 
-        if league_id in ("224", "8185"):
-            return "Чоловіча " + league
+        "вища ліга жінки": "Жіноча Вища ліга",
+        "вища ліга (жінки)": "Жіноча Вища ліга",
+        "жіноча вища ліга": "Жіноча Вища ліга",
 
-        if league_id in ("32079", "10843"):
-            return "Жіноча " + league
+        "вища ліга чоловіки": "Чоловіча Вища ліга",
+        "вища ліга (чоловіки)": "Чоловіча Вища ліга",
+        "чоловіча вища ліга": "Чоловіча Вища ліга"
+    }
 
-    return league  # Повертаємо назву чемпіонату
+    # Повертаємо уніфіковану назву
+    if key in aliases:
+        return aliases[key]
+
+    # Уточнюємо чемпіонат за ідентифікатором
+    if key in ("суперліга", "вища ліга"):
+
+        name = {
+            "суперліга": "Суперліга",
+            "вища ліга": "Вища ліга"
+        }[key]
+
+        if str(league_id) in ("224", "8185"):
+            return "Чоловіча " + name
+
+        if str(league_id) in ("32079", "10843"):
+            return "Жіноча " + name
+
+    # Інші чемпіонати залишаємо без змін
+    return league
 
 
 # Функція отримання заголовків таблиці
@@ -292,7 +325,9 @@ def load_career(source):
                     continue
 
                 # Уніфікуємо написання назви КІВС-СКІФ
-                team = team.replace("КIВС", "КІВС")
+                team = clean_name(
+                    team.replace("КIВС", "КІВС")
+                )
 
                 # Формуємо запис історії кар'єри
                 record = {
@@ -323,6 +358,11 @@ def load_career(source):
 
 # Функція збереження одного запису кар'єри
 def save_record(conn, player_id, item):
+    item = dict(item)
+
+    item["team"] = clean_name(item["team"])
+
+    item["league"] = normalize_league(item["league"])
 
     # Шукаємо команду з відповідною назвою чемпіонату
     clubs = conn.execute("""

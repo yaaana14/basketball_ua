@@ -1,3 +1,4 @@
+from fix_teams import clean_name, key
 from config import API_KEY  # Підключаємо ключ API
 import requests  # Підключаємо бібліотеку HTTP-запитів
 import json  # Підключаємо роботу з JSON
@@ -33,11 +34,10 @@ def get_fbu_id(url):
     return match.group(1) if match else None
 
 
-# Функція нормалізації тексту
+# Функція нормалізації назви команди
 def normalize(text):
 
-    # Прибираємо зайві пробіли та різницю регістрів
-    return " ".join(text.casefold().split())
+    return key(text)
 
 
 # Функція завантаження характеристик гравця
@@ -253,7 +253,7 @@ def update_players():
             full_name = player["full_name"]
 
             # Отримуємо назву команди
-            club_name = player["club"]
+            club_name = clean_name(player["club"])
 
             # Отримуємо назву чемпіонату
             league_name = player["league"]

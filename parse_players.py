@@ -1,3 +1,4 @@
+from fix_teams import clean_name, key
 from config import API_KEY  # Підключаємо ключ API
 
 # Підключаємо бібліотеку для HTTP-запитів
@@ -197,13 +198,15 @@ def parse_players():
                 # Пропускаємо записи без визначеної команди
                 if not club or not full_name:
                     continue
+                # Очищаємо назву клубу
+                club = clean_name(club)
 
                 # Формуємо ключ для перевірки дублікатів
                 player_key = (
                     player_id,
                     league_id,
                     season_id,
-                    club
+                    key(club)
                 )
 
                 # Перевіряємо наявність такого запису

@@ -1,3 +1,5 @@
+from fix_teams import clean_name, key
+from scraper_career import normalize_league
 from config import API_KEY  # Підключаємо ключ API
 import requests  # Підключаємо бібліотеку для HTTP-запитів
 import re  # Підключаємо пошук у тексті
@@ -11,7 +13,7 @@ url = "https://widgets.baskethotel.com/widget-service/show"
 
 # Функція для порівняння назв команд
 def normalize(value):
-    return " ".join(value.casefold().split())  # Прибираємо зайві пробіли
+    return key(value)
 
 
 conn = get_db_connection()  # Підключаємося до бази даних
@@ -82,7 +84,10 @@ for player in players:
             if title is None:  # Перевіряємо наявність заголовка
                 continue  # Пропускаємо блок
 
-            league_name = title.get_text(strip=True)  # Отримуємо назву ліги
+            league_name = normalize_league(
+                title.get_text(strip=True),
+                league_id.group(1)
+            )
 
             if not league_name:  # Перевіряємо назву
                 continue  # Пропускаємо порожню назву
@@ -99,7 +104,9 @@ for player in players:
 
                 season = cells[0].get_text(strip=True)  # Отримуємо сезон
 
-                team_name = cells[1].get_text(strip=True)  # Отримуємо команду
+                team_name = clean_name(
+                    cells[1].get_text(strip=True)
+                )
 
                 if not re.fullmatch(r"\d{4}-\d{4}", season):  # Перевіряємо сезон
                     continue  # Пропускаємо підсумковий рядок
@@ -155,16 +162,40 @@ for player in players:
                     league_name = "Жіноча Вища ліга"  # Жіночий чемпіонат
 
             # Додаємо клуб із правильною назвою чемпіонату
+            # Очищаємо назву команди
+        team_name = clean_name(career["name"])
+
+        # Отримуємо команди відповідного чемпіонату
+        clubs = conn.execute("""
+            SELECT id, name
+            FROM clubs
+            WHERE league = ?
+        """, (league_name,)).fetchall()
+
+        club = None
+
+        # Шукаємо наявну команду
+        for item in clubs:
+
+            if normalize(item["name"]) == normalize(team_name):
+
+                club = item
+                break
+
+        # Якщо команди немає, додаємо її
+        if club is None:
+
             conn.execute("""
                 INSERT OR IGNORE INTO clubs (name, league)
                 VALUES (?, ?)
-            """, (career["name"], league_name))
+            """, (team_name, league_name))
 
-            # Отримуємо ID клубу
             club = conn.execute("""
-                SELECT id FROM clubs
-                WHERE name = ? AND league = ?
-            """, (career["name"], league_name)).fetchone()
+                SELECT id
+                FROM clubs
+                WHERE name = ?
+                AND league = ?
+            """, (team_name, league_name)).fetchone()
 
             # Перевіряємо, чи такий запис кар'єри вже існує
             existing = conn.execute("""

@@ -1,3 +1,4 @@
+from fix_teams import clean_name, key
 from config import API_KEY  # Підключаємо ключ API
 import requests  # Підключаємо бібліотеку для HTTP-запитів
 import re  # Підключаємо пошук у тексті
@@ -18,7 +19,8 @@ leagues = {
 
 # Функція для порівняння назв команд
 def normalize(text):
-    return " ".join(text.lower().split())  # Прибираємо зайві пробіли та великі літери
+
+    return key(text)
 
 # Функція для перетворення тексту на число
 def number(value):
@@ -107,7 +109,9 @@ def update_statistics():
                 if not title.lower().startswith("підсумок статистики -"):
                     continue  # Пропускаємо інші таблиці
 
-                team_name = title.split(" - ", 1)[1].strip()  # Отримуємо назву команди
+                team_name = clean_name(
+                    title.split(" - ", 1)[1]
+                )
 
                 matches = []  # Створюємо список відповідних записів кар'єри
 
