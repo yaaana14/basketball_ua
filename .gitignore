@@ -48,3 +48,5 @@ basketball.db
 
 # Локальні налаштування API
 /config.py
+
+/basketball_ua_check/
